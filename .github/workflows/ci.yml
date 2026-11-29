@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  node-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run editor-core pure unit tests
+        run: node scripts/editor-spike/test_pure.js
+
+      - name: Run editor frontend state & template tests
+        run: node scripts/editor-spike/frontend-test.js
+
+      - name: Run record & library smoke tests
+        run: node scripts/page-smoke/record-library-test.js
+
+      - name: Run video-extract smoke tests
+        run: node scripts/page-smoke/video-extract-test.js
